@@ -1,0 +1,19 @@
+Human-edible food focus (fruits & similar)
+==========================================
+
+Default training images come from the Hugging Face dataset
+``Densu341/Fresh-rotten-fruit``: many thousands of **fruit** (and closely related)
+images labelled as fresh vs rotten / stale / spoiled — i.e. foods people actually eat.
+
+Run from the ``freshness-api`` folder::
+
+    python download_dataset.py
+
+This fills ``dataset/train/{fresh,rotten}`` and ``dataset/validation/{fresh,rotten}``.
+
+You may add your own photos of other human foods (vegetables, bread, cooked meals)
+into the same folders; keep **fresh** vs **rotten** naming consistent, then run
+``python train.py`` again.
+
+License: follow the dataset card on Hugging Face for ``Densu341/Fresh-rotten-fruit``
+(use in research/apps per that license).

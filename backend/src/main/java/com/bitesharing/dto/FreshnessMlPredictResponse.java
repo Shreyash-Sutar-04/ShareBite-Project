@@ -1,0 +1,21 @@
+package com.bitesharing.dto;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Data;
+
+/**
+ * Mirrors the FastAPI {@code /predict} JSON (snake_case from Python service).
+ */
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class FreshnessMlPredictResponse {
+
+    private String status;
+    private double confidence;
+
+    @JsonProperty("estimated_expiry_hours")
+    private int estimatedExpiryHours;
+
+    private String message;
+}

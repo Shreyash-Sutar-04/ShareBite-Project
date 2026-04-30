@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment
+.env
+.env.local
+
+# Model files
+*.pkl
+*.h5
+*.pth
+*.pb
+
+# Logs
+*.log
+
+.venv/
+*.pyc

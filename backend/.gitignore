@@ -1,0 +1,17 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+
+# IDE
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# Build artifacts
+*.jar
+*.war
+*.log

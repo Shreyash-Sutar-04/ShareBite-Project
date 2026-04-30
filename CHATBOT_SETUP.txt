@@ -1,0 +1,45 @@
+ShareBite Help Chatbot — setup & configuration
+===============================================
+
+What it is
+----------
+- **Open-data, in-repo FAQ** (`backend/src/main/resources/chatbot/knowledge.json`):
+  a **large** keyword-matched topic set (50+ entries) covering donations, all roles, AI freshness,
+  training, uploads, JWT/MySQL/CORS, WebSocket tracking, gamification, compost vs human, production,
+  troubleshooting, privacy, and how to extend the file. Restart Spring after edits.
+- **Optional OSS LLM**: **Ollama** (https://ollama.com) can add short free-form answers when the FAQ match is weak.
+
+APIs
+-----
+- **Guests** (home, login, register): `POST /api/public/chatbot/message`  body `{ "message": "..." }`
+- **Logged-in users** (all role panels): `POST /api/chatbot/message`  same body — uses JWT **role** for better matching.
+
+Frontend
+--------
+- Floating **Help** FAB: `ShareBiteHelpChat` on **Home**, **Login**, **Register**, and every **PanelLayout** (Hotel, NGO, Needy, Volunteer, Compost, Admin).
+
+Spring configuration (`application.properties`)
+-----------------------------------------------
+  chatbot.ollama.enabled=false
+  chatbot.ollama.base-url=http://localhost:11434
+  chatbot.ollama.model=llama3.2
+
+- Leave **enabled=false** for FAQ-only (no extra install).
+- Set **enabled=true** after installing Ollama and pulling a model, e.g.:
+    ollama pull llama3.2
+  Match **chatbot.ollama.model** to the model name you pulled.
+
+Extending knowledge
+-------------------
+Edit **knowledge.json**:
+- **topics[]**: `keywords`, `roles` (include `"ALL"` for everyone authenticated, plus `"HOTEL"` etc.),
+  `"public": true` for questions allowed **without login**,
+  `title`, `body`, `link`, `linkLabel`.
+- **suggestedOpeners**: short prompts shown by the backend in empty replies.
+
+Security
+--------
+- `/api/public/**` is already **permitAll** (includes public chatbot).
+- `/api/chatbot/**` requires a **valid JWT** like other authenticated routes.
+
+No API keys to third-party SaaS are required for the default FAQ mode.
